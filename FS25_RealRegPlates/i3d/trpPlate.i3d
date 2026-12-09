@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+<i3D name="trpPlate" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.0"/>
+  </Asset>
+  <Files/>
+  <Materials/>
+  <Shapes/>
+  <Dynamics/>
+  <Scene>
+    <TransformGroup name="trpPlate" nodeId="1">
+      <TransformGroup name="graphics" nodeId="2"/>
+      <TransformGroup name="handNode" translation="-0.036 0.093 -0.022" rotation="-169.815994 13.287 91.924004" nodeId="3"/>
+      <TransformGroup name="firstPersonNode" translation="0.214 0.274 -0.565579" nodeId="4"/>
+      <TransformGroup name="holster" rotation="0 180 0" nodeId="5"/>
+    </TransformGroup>
+  </Scene>
+  <UserAttributes/>
+</i3D>

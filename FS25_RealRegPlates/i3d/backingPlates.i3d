@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="backingPlates.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.0.14"/>
+  </Asset>
+
+  <Files>
+    <File fileId="4" filename="$data/shaders/vehicleShader.xml"/>
+    <File fileId="6" filename="$data/shared/detailLibrary/flat_normal.png"/>
+    <File fileId="7" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_diffuse.png"/>
+    <File fileId="5" filename="$data/shared/detailLibrary/nonMetallic/plastic/plasticPainted_specular.png"/>
+    <File fileId="2" filename="$data/shared/licensePlates/licensePlates_normal.dds"/>
+    <File fileId="3" filename="$data/shared/licensePlates/licensePlates_vmask.dds"/>
+    <File fileId="1" filename="$data/shared/white_diffuse.dds"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="licensePlates_metalPainted_mat.001" materialId="54" customShaderId="4">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+      <CustomParameter name="smoothnessScale" value="1.52"/>
+    </Material>
+    <Material name="licensePlates_plasticPaintedBlack_mat" materialId="55" customShaderId="4">
+      <Texture fileId="1"/>
+      <Normalmap fileId="2"/>
+      <Glossmap fileId="3"/>
+      <Custommap name="detailSpecular" fileId="5"/>
+      <Custommap name="detailNormal" fileId="6"/>
+      <Custommap name="detailDiffuse" fileId="7"/>
+      <CustomParameter name="colorScale" value="0.012 0.012 0.012"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="backingPlates.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <TransformGroup name="AS_Plates" rotation="-90 0 0" nodeId="64">
+      <Shape name="rectangleFrame" translation="0 0 5.9987e-08" rotation="90 -0 0" shapeId="1" clipDistance="300" nodeId="65" castsShadows="true" receiveShadows="true" materialIds="55"/>
+      <Shape name="squareFrame" translation="0 0 -4.76837e-08" rotation="90 -0 0" shapeId="2" clipDistance="300" nodeId="66" castsShadows="true" receiveShadows="true" materialIds="55"/>
+    </TransformGroup>
+    <TransformGroup name="PL_Plates" rotation="-90 0 0" nodeId="67">
+      <Shape name="rectangleFrame" rotation="90 -0 0" shapeId="3" clipDistance="300" nodeId="68" castsShadows="true" receiveShadows="true" materialIds="55"/>
+      <Shape name="squareFrame" translation="0 0 -4.76837e-08" rotation="90 -0 0" shapeId="4" clipDistance="300" nodeId="69" castsShadows="true" receiveShadows="true" materialIds="55"/>
+    </TransformGroup>
+    <TransformGroup name="US_Plates" rotation="-90 0 0" nodeId="70">
+      <Shape name="squareFrame" shapeId="5" clipDistance="300" nodeId="71" castsShadows="true" receiveShadows="true" materialIds="54"/>
+    </TransformGroup>
+    <TransformGroup name="UK_Plates" translation="0 2.3044e-07 0" rotation="-90 -0 0" nodeId="72">
+      <Shape name="rectangleFrame" rotation="90 -0 0" shapeId="6" clipDistance="300" nodeId="73" castsShadows="true" receiveShadows="true" materialIds="55"/>
+      <Shape name="squareFrame" translation="0 0 -4.76837e-08" rotation="90 -0 0" shapeId="7" clipDistance="300" nodeId="74" castsShadows="true" receiveShadows="true" materialIds="55"/>
+    </TransformGroup>
+  </Scene>
+
+  <UserAttributes>
+    <UserAttribute nodeId="65">
+      <Attribute name="originalNodeId" type="integer" value="11"/>
+    </UserAttribute>
+    <UserAttribute nodeId="66">
+      <Attribute name="originalNodeId" type="integer" value="22"/>
+    </UserAttribute>
+    <UserAttribute nodeId="68">
+      <Attribute name="originalNodeId" type="integer" value="15"/>
+    </UserAttribute>
+    <UserAttribute nodeId="69">
+      <Attribute name="originalNodeId" type="integer" value="30"/>
+    </UserAttribute>
+    <UserAttribute nodeId="71">
+      <Attribute name="originalNodeId" type="integer" value="13"/>
+    </UserAttribute>
+    <UserAttribute nodeId="73">
+      <Attribute name="originalNodeId" type="integer" value="12"/>
+    </UserAttribute>
+    <UserAttribute nodeId="74">
+      <Attribute name="originalNodeId" type="integer" value="26"/>
+    </UserAttribute>
+  </UserAttributes>
+
+</i3D>

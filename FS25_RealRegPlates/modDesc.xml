@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<modDesc descVersion="116">
+    <author>Oscar Mods</author>
+    <version>1.0.0.0</version>
+    <title><en>Real Reg Plates</en></title>
+    <description><en>Real Reg Plates turns number plates into real items that you buy, carry, fit and store.
+
+In the base game every trailer and implement shows a plate it never earned. With this mod they start with none. A plate only appears when you put one there, and it stays until you take it off.
+
+
+GETTING PLATES
+- Every tractor, truck and car keeps its own plate and comes with ONE free spare plate with the same registration. Take it from the vehicle when you need it.
+- Need more? Buy them in the shop (Hand Tools - Misc - "Registration Plate"). Pick LONG or SQUARE, then design your plate with the game's own plate designer: style, text and colour. One price, any design.
+- Plates use the plates of the map you are playing, so a UK map gives UK plates and a US map gives US plates.
+
+
+USING PLATES
+- TRAILERS AND IMPLEMENTS: stand at the plate position and press the plate key (default T). Holding a plate fits it (or swaps it for the one already there). With empty hands the same key removes the fitted plate and puts it back in your hands.
+- VEHICLES: stand at the door (exit point) and press the key. Holding a plate stores it in the vehicle, with empty hands you take one out. Each vehicle can store up to 20 plates and you choose which one to take.
+- SIZES: long plates only fit long plate positions and square plates only fit square ones. Try the wrong one and the game tells you which size is needed.
+- Plates stay exactly where you leave them. Sell the tractor, change its registration, unhitch the trailer - the plates on your trailers do not move.
+- Plates are hand tools: carry as many as you like and switch between them with the normal hand tool keys.
+- PLATE STAND: a buyable stand (construction menu, sheds) holds 6 long and 5 square plates. Stand at it and press the plate key: a plate in your hand goes into the first free slot of its size, with empty hands you pick a plate from a list. To put it INSIDE a building or on a wall, press Left Shift + U on foot. While placing, only the plate stand keys work (you can still walk and look around): look at the wall or floor and press Enter or the left mouse button. Tap Left Alt to change the mode: WALL (lines up with the wall at the height you look at), FREE (exactly where you look) or WALL + FLOOR (lines up with the wall, always on the floor). Q / E turn it, in quarter turns in the wall modes. Left Shift + C or Esc stops placing. To take a stand away, empty it of plates, start placing, stand next to it and press Left Shift + R.
+
+
+SAVING AND MULTIPLAYER
+- Everything is saved with the savegame: fitted plates, stored plates and plates in your hands.
+- Multiplayer and dedicated servers are supported. All plate changes are checked by the server, so players cannot cheat or break each other's plates.
+
+
+FOR VEHICLE MODDERS
+Optional extra XML inside a vehicle's licensePlates block lets you place a plate store point and windscreen display spots for plates. A how-to sheet for modders is available. Vehicles work normally without this mod installed.
+
+
+NOTES
+- Any vehicle that has a plate position in its XML works with no changes. Vehicles with no plate position cannot be given a plate.
+- The plate key is T by default. If it does nothing in your game (T is also the chat key), set it yourself in Options - Controls - On Foot - Registration plate.
+- Do not use together with the older True Reg Plate / True Reg Plate Manual mods. They change the same plate code.
+- If something goes wrong please send your log.txt along with a description of what you were doing.
+
+
+Version 1.0.0.0
+First release of Real Reg Plates: buy and design plates in the shop, free spare plate per vehicle, fit / remove / store plates, long and square sizes, multiplayer and dedicated server support.</en></description>
+    <iconFilename>textures/icon.dds</iconFilename>
+    <multiplayer supported="true"/>
+
+    <handToolSpecializations>
+        <specialization name="trpPlateTool" className="HandToolTrpPlate" filename="lua/HandToolTrpPlate.lua"/>
+    </handToolSpecializations>
+    <handToolTypes>
+        <type name="trpPlate" parent="base" className="HandTool" filename="$dataS/scripts/handTools/HandTool.lua">
+            <specialization name="trpPlateTool"/>
+        </type>
+    </handToolTypes>
+
+    <actions>
+        <action name="RRP_INTERACT" category="ONFOOT"/>
+        <action name="RRP_PLACE_STAND" category="ONFOOT"/>
+        <action name="RRP_REMOVE_STAND" category="ONFOOT"/>
+        <action name="RRP_PLACE_CONFIRM" category="ONFOOT"/>
+        <action name="RRP_PLACE_CANCEL" category="ONFOOT"/>
+        <action name="RRP_PLACE_MODE" category="ONFOOT"/>
+        <action name="RRP_PLACE_ROTATE_LEFT" category="ONFOOT"/>
+        <action name="RRP_PLACE_ROTATE_RIGHT" category="ONFOOT"/>
+    </actions>
+    <inputBinding>
+        <actionBinding action="RRP_INTERACT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_t"/>
+        </actionBinding>
+        <actionBinding action="RRP_PLACE_STAND">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_u"/>
+        </actionBinding>
+        <actionBinding action="RRP_PLACE_CONFIRM">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_return"/>
+        </actionBinding>
+        <actionBinding action="RRP_PLACE_CANCEL">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_c"/>
+        </actionBinding>
+        <actionBinding action="RRP_PLACE_MODE">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lalt"/>
+        </actionBinding>
+        <actionBinding action="RRP_REMOVE_STAND">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_r"/>
+        </actionBinding>
+        <actionBinding action="RRP_PLACE_ROTATE_LEFT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_q"/>
+        </actionBinding>
+        <actionBinding action="RRP_PLACE_ROTATE_RIGHT">
+            <binding device="KB_MOUSE_DEFAULT" input="KEY_e"/>
+        </actionBinding>
+    </inputBinding>
+
+    <extraSourceFiles>
+        <sourceFile filename="lua/TrpEvents.lua"/>
+        <sourceFile filename="lua/TrpVehicle.lua"/>
+        <sourceFile filename="lua/TrpShop.lua"/>
+        <sourceFile filename="lua/TrpStand.lua"/>
+        <sourceFile filename="lua/TrpInteract.lua"/>
+        <sourceFile filename="lua/TrpStandPlacer.lua"/>
+    </extraSourceFiles>
+
+    <storeItems>
+        <storeItem xmlFilename="xml/trpPlate.xml"/>
+        <storeItem xmlFilename="xml/trpPlateSquare.xml"/>
+        <storeItem xmlFilename="placeables/workshopPlateStand/workshopPlateStand.xml"/>
+    </storeItems>
+
+    <l10n>
+        <text name="trp_storeName"><en>Registration Plate</en></text>
+        <text name="trp_typeDesc"><en>Licence Plate</en></text>
+        <text name="input_RRP_PLACE_STAND"><en>Plate stand: start / stop placing (indoors / on a wall)</en></text>
+        <text name="input_RRP_REMOVE_STAND"><en>Plate stand (while placing): remove the nearest stand (sell)</en></text>
+        <text name="input_RRP_PLACE_MODE"><en>Plate stand (while placing): mode - wall / free / wall + floor</en></text>
+        <text name="trp_placeMode"><en>Placing mode</en></text>
+        <text name="trp_hintMode1"><en>Mode: WALL + FLOOR - lines up with the wall, always on the floor. Q / E = quarter turn</en></text>
+        <text name="trp_hintMode2"><en>Mode: WALL - lines up with the wall, at the height you look at. Q / E = quarter turn</en></text>
+        <text name="trp_hintMode3"><en>Mode: FREE - exactly where you look. Q / E = turn (hold)</en></text>
+        <text name="trp_hintNoWall"><en>No wall near: free turn with Q / E</en></text>
+        <text name="trp_placeOverlap"><en>Cannot place here: another plate stand is in the way</en></text>
+        <text name="trp_placeFailed"><en>The plate stand could not be placed here</en></text>
+        <text name="trp_placeNoMoney"><en>Not enough money for the plate stand</en></text>
+        <text name="trp_placeNoPermission"><en>You are not allowed to buy placeables for this farm</en></text>
+        <text name="trp_removeStart"><en>Remove plate stand</en></text>
+        <text name="trp_removeTitle"><en>Remove plate stand</en></text>
+        <text name="trp_removeAsk"><en>Sell this plate stand for %s?</en></text>
+        <text name="trp_removeNone"><en>No plate stand of yours within reach.</en></text>
+        <text name="trp_removeHasPlates"><en>Take the plates off the stand first.</en></text>
+        <text name="input_RRP_PLACE_CONFIRM"><en>Plate stand: place it here</en></text>
+        <text name="input_RRP_PLACE_CANCEL"><en>Plate stand: cancel placing</en></text>
+        <text name="input_RRP_PLACE_ROTATE_LEFT"><en>Plate stand: turn left</en></text>
+        <text name="input_RRP_PLACE_ROTATE_RIGHT"><en>Plate stand: turn right</en></text>
+        <text name="trp_placeStart"><en>Place plate stand</en></text>
+        <text name="trp_placeConfirm"><en>Place stand here (or left mouse button)</en></text>
+        <text name="trp_placeCancel"><en>Stop placing</en></text>
+        <text name="trp_placeTurnLeft"><en>Turn left</en></text>
+        <text name="trp_placeTurnRight"><en>Turn right</en></text>
+        <text name="trp_placeNoItem"><en>The plate stand is not available yet.</en></text>
+        <text name="trp_placeLook"><en>Look at the floor or a wall within reach, then place.</en></text>
+        <text name="input_RRP_INTERACT"><en>Registration plate: fit / remove / store / take</en></text>
+        <text name="trp_needSquare"><en>Square plate required</en></text>
+        <text name="trp_needLong"><en>Long plate required</en></text>
+        <text name="trp_store"><en>Store plate in vehicle (%s)</en></text>
+        <text name="trp_take"><en>Take plate from vehicle (%s)</en></text>
+        <text name="trp_takeMany"><en>Take a plate from vehicle (%d stored)</en></text>
+        <text name="trp_pickTitle"><en>Plates in this vehicle</en></text>
+        <text name="trp_pickText"><en>Which plate do you want to take?</en></text>
+        <text name="trp_chooseSizeTitle"><en>Registration plate</en></text>
+        <text name="trp_chooseSizeText"><en>Choose the plate size, then design it.</en></text>
+        <text name="trp_sizeLong"><en>Long</en></text>
+        <text name="trp_sizeSquare"><en>Square</en></text>
+        <text name="trp_fit"><en>Fit plate (%s)</en></text>
+        <text name="trp_replace"><en>Replace plate (%s -> %s)</en></text>
+        <text name="trp_remove"><en>Remove plate (%s)</en></text>
+        <text name="trp_standName"><en>Plate Stand</en></text>
+        <text name="trp_standFunction"><en>A workshop stand for registration plates. Holds 6 long plates and 5 square plates. Stand at it and use the plate key: a plate in your hand goes into the first free slot, with empty hands you pick one from a list.</en></text>
+        <text name="trp_standPut"><en>Put plate on stand (%s)</en></text>
+        <text name="trp_standTake"><en>Take a plate from stand (%d on it)</en></text>
+        <text name="trp_standFull"><en>No free slot of this size on the stand</en></text>
+        <text name="trp_standPickTitle"><en>Plates on the stand</en></text>
+        <text name="trp_standPickText"><en>Which plate do you want to take?</en></text>
+        <text name="trp_function"><en>A registration plate with the design you choose, long or square. Fit it to any trailer or implement, store it in a vehicle, or carry it around the map.</en></text>
+    </l10n>
+</modDesc>

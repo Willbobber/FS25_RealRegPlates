@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<handTool type="FS25_RealRegPlates.trpPlate">
+    <annotation>Real Reg Plates - empty hand model, the real plate is cloned from the map plate manager at load</annotation>
+
+    <storeData>
+        <name>$l10n_trp_storeName</name>
+        <functions>
+            <function>$l10n_trp_function</function>
+        </functions>
+        <image>textures/store_trpPlate.dds</image>
+        <price>150</price>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <category>handtoolsMisc</category>
+        <species>HANDTOOL</species>
+    </storeData>
+
+    <base mass="0.01">
+        <typeDesc>$l10n_trp_typeDesc</typeDesc>
+        <filename>i3d/trpPlate.i3d</filename>
+        <graphics node="graphics" lockFirstPerson="true"/>
+        <handNode node="handNode"/>
+        <firstPersonNode node="firstPersonNode"/>
+    </base>
+
+    <storable>
+        <holderType type="TRPPLATE_LONG" node="holster"/>
+    </storable>
+
+    <trpPlate size="LONG"/>
+
+    <i3dMappings>
+        <i3dMapping id="graphics" node="0>0" />
+        <i3dMapping id="handNode" node="0>1" />
+        <i3dMapping id="firstPersonNode" node="0>2" />
+        <i3dMapping id="holster" node="0>3" />
+    </i3dMappings>
+</handTool>

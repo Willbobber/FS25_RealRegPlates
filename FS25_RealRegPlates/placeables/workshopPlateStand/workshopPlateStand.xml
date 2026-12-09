@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<placeable type="toolShed">
+    <annotation>Real Reg Plates - workshop plate stand: 6 long plate slots + 5 square plate slots. The game's hand tool holders keep the plates (save + sync); the mod's own key puts a plate in the first free slot and lets you pick one out of a list (see lua/TrpStand.lua).</annotation>
+
+    <storeData>
+        <name>$l10n_trp_standName</name>
+        <functions>
+            <function>$l10n_trp_standFunction</function>
+        </functions>
+        <image>textures/store_trpPlate.dds</image>
+        <price>350</price>
+        <dailyUpkeep>0</dailyUpkeep>
+        <lifetime>1000</lifetime>
+        <rotation>0</rotation>
+        <brand>NONE</brand>
+        <species>PLACEABLE</species>
+        <category>sheds</category>
+        <brush>
+            <type>placeable</type>
+            <category>decoration</category>
+            <tab>uncategorized</tab>
+        </brush>
+        <canBeSold>true</canBeSold>
+        <showInStore>true</showInStore>
+    </storeData>
+
+    <base>
+        <filename>placeables/workshopPlateStand/workshopPlateStand.i3d</filename>
+    </base>
+
+    <!-- no testAreas on purpose: the stand can be placed inside buildings and against walls (the game only blocks a placeable when its test area overlaps something). Aim at the spot, rotate by hand. -->
+    <placement useRandomYRotation="false" useManualYRotation="true">
+        <sounds>
+            <place template="smallImp" pitchScale="1.6"/>
+        </sounds>
+    </placement>
+
+    <!-- The stand is furniture: it clears nothing, masks nothing, blocks no AI and levels no ground. The game writes a
+         "Missing ... areas" warning for each of these four blocks when it is absent, so they are here, empty. -->
+    <clearAreas/>
+    <indoorAreas/>
+    <ai>
+        <updateAreas/>
+    </ai>
+    <leveling requireLeveling="false" maxSmoothDistance="0"/>
+
+    <handToolHolders>
+		<!-- Rectangle -->
+        <handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate01"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate02"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate03"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate04"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate05"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate06"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate07"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate08"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate09"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate10"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate11"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_LONG" node="rectanglePlate12"/>
+        </handToolHolder>
+		
+		<!-- Square -->
+        <handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate01"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate02"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate03"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate04"/>
+        </handToolHolder>
+        <handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate05"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate06"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate07"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate08"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate09"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate10"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate11"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate12"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate13"/>
+        </handToolHolder>
+		<handToolHolder>
+            <holder type="TRPPLATE_SQUARE" node="squarePlate14"/>
+        </handToolHolder>
+		
+    </handToolHolders>
+
+    <i3dMappings>
+        <i3dMapping id="rectanglePlate01" node="0>1|0" />
+        <i3dMapping id="rectanglePlate02" node="0>1|1" />
+        <i3dMapping id="rectanglePlate03" node="0>1|2" />
+        <i3dMapping id="rectanglePlate04" node="0>1|3" />
+        <i3dMapping id="rectanglePlate05" node="0>1|4" />
+        <i3dMapping id="rectanglePlate06" node="0>1|5" />
+        <i3dMapping id="rectanglePlate07" node="0>1|6|0" />
+        <i3dMapping id="rectanglePlate08" node="0>1|7|0" />
+        <i3dMapping id="rectanglePlate09" node="0>1|8|0" />
+        <i3dMapping id="rectanglePlate10" node="0>1|9|0" />
+        <i3dMapping id="rectanglePlate11" node="0>1|10|0" />
+        <i3dMapping id="rectanglePlate12" node="0>1|11|0" />
+        <i3dMapping id="squarePlate01" node="0>2|0" />
+        <i3dMapping id="squarePlate02" node="0>2|1" />
+        <i3dMapping id="squarePlate03" node="0>2|2" />
+        <i3dMapping id="squarePlate04" node="0>2|3" />
+        <i3dMapping id="squarePlate05" node="0>2|4" />
+        <i3dMapping id="squarePlate06" node="0>2|5|0" />
+        <i3dMapping id="squarePlate07" node="0>2|6|0" />
+        <i3dMapping id="squarePlate08" node="0>2|7|0" />
+        <i3dMapping id="squarePlate09" node="0>2|8|0" />
+        <i3dMapping id="squarePlate10" node="0>2|9|0" />
+        <i3dMapping id="squarePlate11" node="0>2|10|0" />
+        <i3dMapping id="squarePlate12" node="0>2|11|0" />
+        <i3dMapping id="squarePlate13" node="0>2|12|0" />
+        <i3dMapping id="squarePlate14" node="0>2|13|0" />
+        <i3dMapping id="testAreaEnd01" node="0>3|0" />
+        <i3dMapping id="testAreaStart01" node="0>3" />
+    </i3dMappings>
+</placeable>
